@@ -145,18 +145,19 @@ struct P{
 };
 J parse(const string&s){P p(s);return p.val();}
 
-thread_local string ttok;
 struct Ses{HINTERNET ss=0,cn=0;~Ses(){if(cn)WinHttpCloseHandle(cn);if(ss)WinHttpCloseHandle(ss);}};
-thread_local Ses ses;
+thread_local Ses*sp=0;thread_local const string*ttk=0;
 int req(const wchar_t*m,const wstring&path,const string&body,string&out){
     out.clear();int st=0;
+    if(!sp||!ttk)return 0;
+    Ses&ses=*sp;
     if(!ses.ss){ses.ss=WinHttpOpen(L"Mozilla/5.0",WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,0,0,0);if(ses.ss)WinHttpSetTimeouts(ses.ss,15000,15000,30000,30000);}
     if(!ses.ss)return 0;
     if(!ses.cn)ses.cn=WinHttpConnect(ses.ss,L"discord.com",INTERNET_DEFAULT_HTTPS_PORT,0);
     HINTERNET cn=ses.cn;
     HINTERNET r=cn?WinHttpOpenRequest(cn,m,(L"/api/v9"+path).c_str(),0,0,0,WINHTTP_FLAG_SECURE):0;
     if(r){
-        wstring h=L"Authorization: "+w(ttok)+L"\r\n";
+        wstring h=L"Authorization: "+w(*ttk)+L"\r\n";
         if(!body.empty())h+=L"Content-Type: application/json\r\n";
         BOOL ok=WinHttpSendRequest(r,h.c_str(),(DWORD)-1,body.empty()?0:(LPVOID)body.data(),(DWORD)body.size(),(DWORD)body.size(),0);
         if(ok)ok=WinHttpReceiveResponse(r,0);
@@ -328,7 +329,7 @@ bool fnd(const J&dms,const string&id,J&f){
 
 struct Rs{string id;wstring nm;int st;};
 void res(vector<string> ids,bool wme,string tk){
-    ttok=tk;
+    Ses se;sp=&se;ttk=&tk;
     try{
         if(wme){
             try{
@@ -353,7 +354,7 @@ void prg(int k,int n,const wstring&s,int d,int t){PostMessageW(hw,WM_PRG,0,(LPAR
 struct Cc{string id;int n;};
 
 void work(vector<string> ids,int md,bool bk,bool ht,bool pics,string tk){
-    ttok=tk;
+    Ses se;sp=&se;ttk=&tk;
     int tot=0,all=0,sv=0;
     DWORD t0=GetTickCount();
     const wchar_t*nmd[3]={L"подсчёт",L"экспорт",L"удаление"};
