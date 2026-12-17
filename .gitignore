@@ -1,0 +1,12 @@
+token.txt
+settings.txt
+история/
+*.exe
+*.res
+*.log
+__pycache__/
+setup/payload.exe
+setup/instr.txt
+setup/setup.rc
+setup/app.ico
+setup/app.manifest

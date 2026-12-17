@@ -1,0 +1,5 @@
+1 24 "app.manifest"
+10 RCDATA "ui/app.html"
+11 RCDATA "skin/bubs.png"
+12 RCDATA "wv2/WebView2Loader.dll"
+100 ICON "app.ico"
