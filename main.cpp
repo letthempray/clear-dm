@@ -272,10 +272,10 @@ bool isimg(const J&x){
     return false;
 }
 bool bkp(const J&c,const vector<J>&ms,wstring&fn,bool ht,bool pics){
-    CreateDirectoryW((dir+L"история").c_str(),0);
+    CreateDirectoryW((dir+L"бекап").c_str(),0);
     SYSTEMTIME t;GetLocalTime(&t);
     wchar_t b[64];swprintf(b,64,L"_%04d-%02d-%02d_%02d-%02d-%02d",t.wYear,t.wMonth,t.wDay,t.wHour,t.wMinute,t.wSecond);
-    wstring base=L"история\\"+fixn(nm(c))+b,fd,file;
+    wstring base=L"бекап\\"+fixn(nm(c))+b,fd,file;
     if(pics){fd=base+L"\\";CreateDirectoryW((dir+base).c_str(),0);file=fd+(ht?L"чат.html":L"чат.txt");fn=base;}
     else{file=base+(ht?L".html":L".txt");fn=file;}
     string cn=u8(nm(c)),o;
@@ -491,7 +491,7 @@ void load(){
 
 wstring f2(double a,double b){
     wchar_t s[64];
-    if(a==b)swprintf(s,64,L"%g",a);else swprintf(s,64,L"%g – %g",a,b);
+    if(a==b)swprintf(s,64,L"%g",a);else swprintf(s,64,L"%g - %g",a,b);
     return s;
 }
 vector<double> nums(const wstring&s){
@@ -606,7 +606,7 @@ void go(int md,const vector<wstring>&cf){
     if(ids.empty()){MessageBoxW(hw,L"не выбран ни один чат",L"ошибка",MB_ICONERROR);return;}
     if(!rdcfg(cf,true)){rf();return;}
     save();rf();
-    if(md==2&&MessageBoxW(hw,(L"будут удалены ВСЕ твои сообщения в "+to_wstring(ids.size())+L" чатах.\n"+(bk?wstring(L"перед ликвидацией лог каждого чата сохранится в папку история (")+(fmt?L"html":L"txt")+(img?L", с картинками":L"")+L").\n":wstring(L"лог НЕ сохранится.\n"))+L"это необратимо. продолжить?").c_str(),L"точно?",MB_YESNO|MB_ICONWARNING)!=IDYES)return;
+    if(md==2&&MessageBoxW(hw,(L"будут удалены ВСЕ твои сообщения в "+to_wstring(ids.size())+L" чатах.\n"+(bk?wstring(L"перед ликвидацией лог каждого чата сохранится в папку бекап (")+(fmt?L"html":L"txt")+(img?L", с картинками":L"")+L").\n":wstring(L"лог НЕ сохранится.\n"))+L"это необратимо. продолжить?").c_str(),L"точно?",MB_YESNO|MB_ICONWARNING)!=IDYES)return;
     stopf=false;run=true;
     pg=Pg();
     thread(work,ids,md,bk,fmt,img,tok).detach();

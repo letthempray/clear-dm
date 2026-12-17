@@ -141,7 +141,7 @@ function draw(s){
   if(c.st==2){
    h+=`<div class="row" data-k="${k}" style="top:${top}px;background-image:url(${IM.rowerr})"><div class="x" data-x="${k}" style="background-image:url(${IM.chk0});color:#bba">✕</div><div class="nm" style="left:58px;color:#7d6660">не найден</div><div class="id mono" style="left:58px;color:#6d5752">${esc(c.id)}</div><div class="ct" style="left:202px;width:74px;color:#e0484e;font-size:12px">ошибка</div></div>`;
   }else{
-   h+=`<div class="row" data-k="${k}" style="top:${top}px;background-image:url(${IM['row'+(k%9)]})"><div class="x" data-x="${k}" style="background-image:url(${IM.chk1})">✕</div><div class="nm" style="color:${c.on?'#ecdcd0':'#a58b82'}">${esc(c.st==1?c.nm:(s.tok?'ищу…':'без токена'))}</div><div class="id mono">${esc(c.id)}</div><div class="ct" style="color:${c.on?'#ecdcd0':'#a58b82'}">${c.cnt<0?'—':c.cnt}</div>${c.on?'':'<div class="off"></div>'}</div>`;
+   h+=`<div class="row" data-k="${k}" style="top:${top}px;background-image:url(${IM['row'+(k%9)]})"><div class="x" data-x="${k}" style="background-image:url(${IM.chk1})">✕</div><div class="nm" style="color:${c.on?'#ecdcd0':'#a58b82'}">${esc(c.st==1?c.nm:(s.tok?'ищу…':'без токена'))}</div><div class="id mono">${esc(c.id)}</div><div class="ct" style="color:${c.on?'#ecdcd0':'#a58b82'}">${c.cnt<0?'-':c.cnt}</div>${c.on?'':'<div class="off"></div>'}</div>`;
   }
  }
  const L=$('list'),sc=L.scrollTop;L.innerHTML=`<div style="height:${n>4?n*56+12:228}px"></div>`+h;L.style.overflowY=n>4?"auto":"hidden";L.scrollTop=sc;
@@ -455,7 +455,7 @@ function wails(){const go=()=>{if(musOn)wail();setTimeout(go,(150+Math.random()*
 startMus();
 document.addEventListener('pointerdown',()=>{if(AC&&musOn&&AC.state!=='running')AC.resume();},true);
 
-if(!wv){draw({run:0,mest:1,me:'username',tok:1,chs:[{id:'111111111111111111',nm:'alice',st:1,cnt:390,on:1},{id:'222222222222222222',nm:'bob',st:1,cnt:212,on:0},{id:'444444444444444444',nm:'',st:2,cnt:-1,on:0}],bk:1,fmt:1,img:0,cf:['1 – 3','40','20 – 40','30'],pg:{k:1,n:3,nm:'alice',d:120,t:390}});
- [['12:01:04','удаление начинается, чатов: 3'],['12:01:05','alice: лог сохранён в история\\alice.html'],['12:07:40','удалено 100 из 390'],['12:09:12','перерыв 24 с']].forEach(x=>addLog(x[0],x[1]));}
+if(!wv){draw({run:0,mest:1,me:'username',tok:1,chs:[{id:'111111111111111111',nm:'alice',st:1,cnt:390,on:1},{id:'222222222222222222',nm:'bob',st:1,cnt:212,on:0},{id:'444444444444444444',nm:'',st:2,cnt:-1,on:0}],bk:1,fmt:1,img:0,cf:['1 - 3','40','20 - 40','30'],pg:{k:1,n:3,nm:'alice',d:120,t:390}});
+ [['12:01:04','удаление начинается, чатов: 3'],['12:01:05','alice: лог сохранён в бекап\\alice.html'],['12:07:40','удалено 100 из 390'],['12:09:12','перерыв 24 с']].forEach(x=>addLog(x[0],x[1]));}
 else send({t:'ready'});
 </script></body></html>

@@ -1,6 +1,6 @@
 token.txt
 settings.txt
-история/
+бекап/
 *.exe
 *.res
 *.log

@@ -113,7 +113,7 @@ int inst(wstring d,bool desk){
     if(RegCreateKeyExW(HKEY_CURRENT_USER,rk.c_str(),0,0,0,KEY_WRITE,0,&k,0)==ERROR_SUCCESS){
         auto sz=[&](const wchar_t*n,const wstring&v){RegSetValueExW(k,n,0,REG_SZ,(const BYTE*)v.c_str(),(DWORD)(v.size()+1)*2);};
         auto dw=[&](const wchar_t*n,DWORD v){RegSetValueExW(k,n,0,REG_DWORD,(const BYTE*)&v,4);};
-        sz(L"DisplayName",NM);sz(L"DisplayIcon",exe);sz(L"Publisher",L"truejesusxd");sz(L"DisplayVersion",L"1.0");
+        sz(L"DisplayName",NM);sz(L"DisplayIcon",exe);sz(L"Publisher",L"truejesusxd");sz(L"DisplayVersion",L"1.2");
         sz(L"InstallLocation",d);sz(L"UninstallString",L"\""+d+L"uninstall.exe\" /uninstall");
         sz(L"DesktopLink",desk?L"1":L"0");
         dw(L"NoModify",1);dw(L"NoRepair",1);dw(L"EstimatedSize",3600);
@@ -140,7 +140,7 @@ int un(bool ask){
         Sleep(500);
     }
     DeleteFileW((d+L"инструкция.txt").c_str());
-    if(all){rmtree(d+L"token.txt");rmtree(d+L"settings.txt");rmtree(d+L"история");}
+    if(all){rmtree(d+L"token.txt");rmtree(d+L"settings.txt");rmtree(d+L"история");rmtree(d+L"бекап");}
     rmtree((tst?tstart:kf(FOLDERID_Programs))+L"\\"+NM);
     DeleteFileW(((tst?tdsk:kf(FOLDERID_Desktop))+L"\\"+NM+L".lnk").c_str());
     RegDeleteTreeW(HKEY_CURRENT_USER,rk.c_str());
@@ -184,7 +184,7 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,LPWSTR,int){
     }
     if(d.back()!=L'\\')d+=L"\\";
     TASKDIALOG_BUTTON b[]={{300,L"Открыть инструкцию и token.txt"},{301,L"Запустить программу"},{302,L"В папку программы"}};
-    int r=td(L"готово",L"установлено в: "+d+L"\n\nсначала вставь токен в token.txt (как его достать — в инструкции), потом запускай.",b,3,0,0);
+    int r=td(L"готово",L"установлено в: "+d+L"\n\nсначала вставь токен в token.txt (как его достать - в инструкции), потом запускай.",b,3,0,0);
     if(r==300){
         ShellExecuteW(0,L"open",(d+L"инструкция.txt").c_str(),0,d.c_str(),SW_SHOWNORMAL);
         ShellExecuteW(0,L"open",L"notepad.exe",(L"\""+d+L"token.txt\"").c_str(),d.c_str(),SW_SHOWNORMAL);
