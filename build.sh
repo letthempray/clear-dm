@@ -1,7 +1,6 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
-[ "$1" = "ui" ] && python tools/genapp.py ui/app.html
 windres app.rc -O coff -o app.res
 g++ -specs=tools/nomanifest.specs -O2 -std=c++17 -municode -mwindows -static -Iwv2 main.cpp app.res -lwinhttp -lgdiplus -lshlwapi -lgdi32 -lole32 -luuid -o clear-dm.exe
 rm -f app.res

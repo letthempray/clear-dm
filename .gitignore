@@ -10,3 +10,7 @@ setup/instr.txt
 setup/setup.rc
 setup/app.ico
 setup/app.manifest
+tools/*
+!tools/nomanifest.specs
+skin/*
+!skin/bubs.png

@@ -31,10 +31,8 @@ mingw-w64 (g++, windres), python 3 + pillow, numpy
 
 ```
 bash build.sh        # программа + установщик
-bash build.sh ui     # сначала пересобрать ui/app.html из tools/
 ```
 
 - `main.cpp` - программа (winhttp, webview2, пузыри через layered window)
 - `setup/setup.cpp` - установщик
-- `ui/app.html` - интерфейс, собирается `tools/genapp.py`
-- `tools/` - генераторы интерфейса, шейдеров, текстур пузырей и исходные картинки/звуки
+- `ui/app.html` - интерфейс
